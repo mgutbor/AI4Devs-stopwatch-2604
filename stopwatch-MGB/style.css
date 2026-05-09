@@ -1,0 +1,258 @@
+:root {
+  --green: #2ecc71;
+  --green-dark: #27ae60;
+
+  --red: #ff5c5c;
+  --red-dark: #e74c3c;
+
+  --blue: #3498db;
+  --blue-dark: #2980b9;
+
+  --grey: #555;
+  --grey-dark: #333;
+
+  --bg: #0f1115;
+  --panel-dark: #151922;
+  --text: #ffffff;
+
+  --radius: 20px;
+  --transition: 0.25s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+/* HOME */
+
+.home-screen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+.panel {
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  color: white;
+}
+
+.panel:hover {
+  filter: brightness(1.08);
+}
+
+.stopwatch-panel {
+  background: linear-gradient(135deg, var(--green-dark), var(--green));
+}
+
+.countdown-panel {
+  background: linear-gradient(135deg, var(--red-dark), var(--red));
+}
+
+.panel-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+}
+
+.panel-icon {
+  font-size: 8rem;
+}
+
+.panel h1 {
+  font-size: 4rem;
+  font-weight: bold;
+}
+
+/* TIMER SCREENS */
+
+.timer-screen {
+  min-height: 100vh;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.hidden {
+  display: none;
+}
+
+.timer-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+}
+
+.screen-title {
+  font-size: 2rem;
+  letter-spacing: 3px;
+}
+
+.green {
+  color: var(--green);
+}
+
+.red {
+  color: var(--red);
+}
+
+.time-display {
+  font-size: clamp(2rem, 8vw, 6rem);
+  font-weight: bold;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+/* INPUTS */
+
+.countdown-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-group label {
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.input-group input {
+  width: 120px;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  text-align: center;
+  font-size: 1.2rem;
+  background: var(--panel-dark);
+  color: white;
+}
+
+/* BUTTONS */
+
+.controls {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn,
+.back-btn {
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  border-radius: var(--radius);
+  font-weight: bold;
+}
+
+.btn {
+  padding: 18px 40px;
+  font-size: 1.1rem;
+  color: white;
+}
+
+.back-btn {
+  align-self: flex-start;
+  background: var(--grey);
+  color: white;
+  padding: 14px 20px;
+  font-size: 1rem;
+}
+
+.back-btn:hover {
+  background: var(--grey-dark);
+}
+
+.btn-green {
+  background: var(--green);
+}
+
+.btn-green:hover {
+  background: var(--green-dark);
+}
+
+.btn-blue {
+  background: var(--blue);
+}
+
+.btn-blue:hover {
+  background: var(--blue-dark);
+}
+
+.btn-red {
+  background: var(--red);
+}
+
+.btn-red:hover {
+  background: var(--red-dark);
+}
+
+/* FINISHED STATE */
+
+.finished {
+  animation: pulse 1s infinite;
+  color: var(--red);
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .home-screen {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    min-height: 50vh;
+  }
+
+  .panel h1 {
+    font-size: 3rem;
+  }
+
+  .panel-icon {
+    font-size: 6rem;
+  }
+
+  .countdown-inputs {
+    flex-direction: column;
+    align-items: center;
+  }
+}

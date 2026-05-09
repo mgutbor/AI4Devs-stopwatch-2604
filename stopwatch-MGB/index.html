@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Timer and Countdown</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- HOME SCREEN -->
+    <main id="home-screen" class="home-screen">
+      <button class="panel stopwatch-panel" id="open-stopwatch">
+        <div class="panel-content">
+          <div class="panel-icon">⏱</div>
+          <h1>Stopwatch</h1>
+        </div>
+      </button>
+
+      <button class="panel countdown-panel" id="open-countdown">
+        <div class="panel-content">
+          <div class="panel-icon">⏳</div>
+          <h1>Countdown</h1>
+        </div>
+      </button>
+    </main>
+
+    <!-- STOPWATCH -->
+    <section id="stopwatch-screen" class="timer-screen hidden">
+      <button class="back-btn" data-back>← Back</button>
+
+      <div class="timer-wrapper">
+        <h2 class="screen-title green">STOPWATCH</h2>
+
+        <div class="time-display" id="stopwatch-display">00:00:000:000</div>
+
+        <div class="controls">
+          <button id="stopwatch-start" class="btn btn-green">Start</button>
+
+          <button id="stopwatch-clear" class="btn btn-red">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <section id="countdown-screen" class="timer-screen hidden">
+      <button class="back-btn" data-back>← Back</button>
+
+      <div class="timer-wrapper">
+        <h2 class="screen-title red">COUNTDOWN</h2>
+
+        <div class="countdown-inputs">
+          <div class="input-group">
+            <label>Minutes</label>
+            <input type="number" id="minutes" min="0" value="0" />
+          </div>
+
+          <div class="input-group">
+            <label>Seconds</label>
+            <input type="number" id="seconds" min="0" max="59" value="10" />
+          </div>
+
+          <div class="input-group">
+            <label>Milliseconds</label>
+            <input
+              type="number"
+              id="milliseconds"
+              min="0"
+              max="999"
+              value="0"
+            />
+          </div>
+
+          <div class="input-group">
+            <label>Microseconds</label>
+            <input
+              type="number"
+              id="microseconds"
+              min="0"
+              max="999"
+              value="0"
+            />
+          </div>
+        </div>
+
+        <div class="time-display" id="countdown-display">00:10:000:000</div>
+
+        <div class="controls">
+          <button id="countdown-start" class="btn btn-green">Start</button>
+
+          <button id="countdown-clear" class="btn btn-red">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
